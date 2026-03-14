@@ -1,0 +1,19 @@
+replicaCount: 1
+
+image:
+  repository: ssaha7714/sample-step-by-step
+  pullPolicy: IfNotPresent
+  tag: "latest"
+
+service:
+  type: ClusterIP
+  port: 8000
+
+postgres:
+  host: "postgres-service"
+  port: "5432"
+  dbName: "library"
+  # Best practice: Do not commit actual passwords to version control
+  # Pass these values during helm install via --set or a secrets file
+  username: "postgres"
+  password: "postgres-password"
